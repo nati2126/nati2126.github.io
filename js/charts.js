@@ -6,13 +6,11 @@
                       data-label-cols = leading columns joined into the row label,
                       data-highlight = row index drawn in the accent, data-unit = suffix.
                       <tr data-note="…"> adds a muted note after the value.
-  data-chart="sweep"  accuracy vs average loops (log2 x), with a fixed-loop reference row.
 */
 (function () {
   'use strict';
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SVG = 'http://www.w3.org/2000/svg';
   var tip = document.getElementById('tip');
 
   /* ─── Shared helpers ────────────────────────────────── */
@@ -33,13 +31,6 @@
     var n = document.createElement(tag);
     if (cls) n.className = cls;
     if (text != null) n.textContent = text;
-    return n;
-  }
-
-  function svg(tag, attrs, parent) {
-    var n = document.createElementNS(SVG, tag);
-    for (var k in attrs) n.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(n);
     return n;
   }
 
@@ -145,81 +136,5 @@
     onVisible(plot, function () { plot.classList.add('is-in'); });
   }
 
-  /* ─── Threshold sweep (accuracy vs loops) ───────────── */
-
-  function sweepChart(chart) {
-    var data = readTable(chart.querySelector('.chart__table'));
-    var plot = scaffold(chart);
-    plot.classList.add('sweep');
-    var pts = data.rows.filter(function (r) { return !r.ref; });
-    var ref = data.rows.filter(function (r) { return r.ref; })[0];
-    var drawn = false;
-
-    function render() {
-      var W = Math.max(260, plot.clientWidth);
-      var H = 250;
-      var m = { l: 40, r: 18, t: 18, b: 40 };
-      var x = function (loops) { return m.l + (Math.log2(loops) / 3) * (W - m.l - m.r); };   // 1..8 loops
-      var y = function (acc) { return m.t + (1 - (acc - 90) / 10) * (H - m.t - m.b); };      // 90..100 %
-
-      plot.textContent = '';
-      var s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H }, plot);
-
-      // grid + axes (solid hairlines)
-      [90, 95, 100].forEach(function (v) {
-        svg('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'sw-grid' }, s);
-        svg('text', { x: m.l - 8, y: y(v) + 3.5, class: 'sw-tick', 'text-anchor': 'end' }, s).textContent = v + '%';
-      });
-      [1, 2, 4, 8].forEach(function (v) {
-        svg('line', { x1: x(v), x2: x(v), y1: H - m.b, y2: H - m.b + 4, class: 'sw-axis' }, s);
-        svg('text', { x: x(v), y: H - m.b + 17, class: 'sw-tick', 'text-anchor': 'middle' }, s).textContent = v;
-      });
-      svg('line', { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, class: 'sw-axis' }, s);
-      svg('text', { x: W - m.r, y: H - 6, class: 'sw-tick', 'text-anchor': 'end' }, s).textContent = 'avg loops (log scale) →';
-
-      // reference: fixed 8 loops, and the matching accuracy level
-      var last = pts[pts.length - 1];
-      var rx = x(+ref.cells[1]), ry = y(+ref.cells[2]);
-      svg('line', { x1: x(+last.cells[1]), x2: rx, y1: ry, y2: ry, class: 'sw-ref' }, s);
-      var gap = svg('text', { x: (x(+last.cells[1]) + rx) / 2, y: ry - 8, class: 'sw-note', 'text-anchor': 'middle' }, s);
-      gap.textContent = 'same accuracy, ≈⅓ of the loops';
-
-      // the sweep line + points
-      var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + x(+p.cells[1]).toFixed(1) + ' ' + y(+p.cells[2]).toFixed(1); }).join(' ');
-      var path = svg('path', { d: d, class: 'sw-line', pathLength: 1 }, s);
-
-      function point(row, cls, label, anchor, dx, dy) {
-        var cx = x(+row.cells[1]), cy = y(+row.cells[2]);
-        var g = svg('g', { class: 'sw-pt ' + cls, tabindex: 0 }, s);
-        svg('circle', { cx: cx, cy: cy, r: 13, class: 'sw-hit' }, g);
-        svg('circle', { cx: cx, cy: cy, r: 4.5, class: 'sw-dot' }, g);
-        if (label) svg('text', { x: cx + dx, y: cy + dy, class: 'sw-label', 'text-anchor': anchor }, g).textContent = label;
-        bindTip(g, tipHtml(data.heads, row.cells));
-      }
-      pts.forEach(function (p, i) {
-        var label = i === 0 ? 'p > 0.5 · 90.67%' : (i === pts.length - 1 ? 'p > 0.999' : '');
-        var anchor = i === 0 ? 'start' : 'middle';
-        point(p, 'is-sweep', label, anchor, i === 0 ? 10 : 0, i === 0 ? 4 : 20);
-      });
-      point(ref, 'is-ref', 'fixed 8 loops', 'end', -10, 20);
-
-      if (drawn || reduced) s.classList.add('is-in');
-      plot._svg = s;
-      plot._path = path;
-    }
-
-    render();
-    if ('ResizeObserver' in window) {
-      var lastW = plot.clientWidth;
-      new ResizeObserver(function () {
-        if (Math.abs(plot.clientWidth - lastW) < 2) return;
-        lastW = plot.clientWidth;
-        render();
-      }).observe(plot);
-    }
-    onVisible(plot, function () { drawn = true; if (plot._svg) plot._svg.classList.add('is-in'); });
-  }
-
   document.querySelectorAll('.chart[data-chart="bars"]').forEach(barChart);
-  document.querySelectorAll('.chart[data-chart="sweep"]').forEach(sweepChart);
 })();

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why my INT8 YOLOv8 scored 0 mAP — Nathnael Dejene</title>
+  <meta name="description" content="Box coordinates and class scores shared one quantization scale, so every score rounded to zero. How I traced it, and the fix that keeps 63 of 64 convolutions in INT8.">
+  <meta name="author" content="Nathnael Dejene">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F3F1EC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1012" media="(prefers-color-scheme: dark)">
+
+  <link rel="canonical" href="https://nati2126.github.io/notes/int8-zero-map.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://nati2126.github.io/notes/int8-zero-map.html">
+  <meta property="og:image" content="https://nati2126.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="Why my INT8 YOLOv8 scored 0 mAP">
+  <meta property="og:description" content="One quantization scale for box coordinates and class scores rounded every score to zero. The cause, and the fix.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="nav__inner wrap">
+      <a class="brand" href="../" aria-label="Nathnael Dejene, home">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">Nathnael Dejene</span>
+      </a>
+      <div class="nav__meta">
+        <button class="theme-toggle mono" type="button" aria-label="Toggle colour theme">
+          <span class="theme-toggle__dot" aria-hidden="true"></span><span class="theme-toggle__label">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="note wrap">
+      <a class="note__back mono" href="../#notes">← All notes</a>
+      <p class="note__meta mono">Nov 2026 · 4 min read · Quantization · <a class="link" href="https://github.com/nati2126/vision-inference-microservice" target="_blank" rel="noopener">Source ↗</a></p>
+      <h1>Why my INT8 YOLOv8 scored 0&nbsp;mAP</h1>
+      <p class="note__lede">
+        I quantized YOLOv8n to INT8 for CPU inference, and accuracy went from 0.367
+        mAP50-95 to exactly 0.000. Not a small regression: zero on every metric. Here is
+        what caused it, and the one-line idea behind the fix.
+      </p>
+
+      <h2>The setup</h2>
+      <p>
+        The model is served from four engines behind one API, and the ONNX Runtime and
+        OpenVINO paths each have an INT8 variant. I used static quantization: activation
+        ranges are measured once, on 100 coco128 images preprocessed exactly as at
+        inference time, and baked into the graph as QuantizeLinear/DequantizeLinear pairs.
+        Weights are per-channel INT8, activations are UInt8. Quantizing the whole graph
+        is the default, so that is what I did first.
+      </p>
+      <p>
+        On COCO val2017 the result was <strong>0.000</strong> for mAP50-95, mAP50, mAP75 and
+        every object size.
+      </p>
+
+      <h2>Zero is a clue</h2>
+      <p>
+        A model that quantized badly loses a few points. A model at exactly zero is
+        returning no valid detections at all, which points to something systematic
+        rather than accumulated rounding error. So instead of tuning calibration, I looked
+        at what the last tensors of the network actually contain.
+      </p>
+
+      <h2>The cause: one scale for two ranges</h2>
+      <p>
+        YOLOv8's head ends in a Concat that joins box coordinates and class scores into one
+        tensor. The coordinates are in pixels, 0 to 640. The scores are probabilities,
+        0 to 1. A UInt8 activation gets one scale for the whole tensor, and that scale has
+        to cover the larger range:
+      </p>
+      <p class="note__calc mono">scale            ≈ 640 / 255 ≈ 2.5 per step
+rounds to 0      anything below 1.25
+a class score    at most 1.0  →  always rounds to 0</p>
+      <p>
+        Every class score becomes zero, the confidence filter removes every box, and
+        mAP is exactly zero. A box coordinate only loses a little precision at 2.5 px
+        per step; a score loses everything.
+      </p>
+
+      <h2>The fix: keep the decode tail in FP32</h2>
+      <p>
+        The expensive part of the network is the convolutions, not the decode that follows
+        them. So I excluded the decode nodes after the head's convolutions from quantization:
+        124 nodes in this export, most of them shape arithmetic for the dynamic batch.
+        63 of the 64 convolutions are still INT8. The exception is the DFL's fixed-weight
+        1×1 conv, which belongs to the decode tail.
+      </p>
+
+      <div class="figure chart-fig">
+        <div class="figure__bar mono">
+          <span>fig. 1 — accuracy of the INT8 variants</span>
+          <span>yolov8n · COCO val2017 · ONNX Runtime, CPU</span>
+        </div>
+        <div class="chart" data-chart="bars" data-value="1" data-max="0.4" data-highlight="2"
+             data-title="mAP50-95 by variant" data-sub="higher is better · size in the table">
+          <table class="chart__table">
+            <caption>Accuracy and file size of FP32 and INT8 variants</caption>
+            <thead><tr><th>Variant</th><th>mAP50-95</th><th>Size (MB)</th></tr></thead>
+            <tbody>
+              <tr><td>FP32</td><td>0.367</td><td>12.7</td></tr>
+              <tr data-note="every score rounds to 0"><td>INT8, whole graph</td><td>0.000</td><td>3.5</td></tr>
+              <tr><td>INT8, FP32 decode tail</td><td>0.356</td><td>3.5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p>
+        The result is a <strong>3.6× smaller model for 0.011 mAP</strong>. On speed, the
+        honest answer depends on the engine. On the same laptop CPU, OpenVINO INT8 runs at
+        33.7 ms p50 against 45.5 ms for FP32. ONNX Runtime INT8 is actually slower than its
+        FP32 model, 51.3 ms against 40.9 ms. INT8 is a size win everywhere and a speed win
+        only where the runtime has fast kernels for it.
+      </p>
+
+      <h2>What I took from it</h2>
+      <ul class="project__list">
+        <li>A metric at exactly zero is a bug to trace, not a setting to tune.</li>
+        <li>Check what a tensor contains before quantizing it. Joining values with very different ranges into one tensor breaks a per-tensor activation scale.</li>
+        <li>Keep the broken version reproducible. <code>--int8-naive</code> on the export script rebuilds it, and the benchmark scores it as an ablation, so the fix stays tested.</li>
+      </ul>
+
+      <p class="note__end mono">
+        <a class="link" href="https://github.com/nati2126/vision-inference-microservice/blob/main/docs/design.md" target="_blank" rel="noopener">Design notes ↗</a>
+        <a class="link" href="https://github.com/nati2126/vision-inference-microservice/blob/main/docs/benchmarks.md" target="_blank" rel="noopener">Full benchmarks ↗</a>
+        <a class="link" href="../#vim">The project ↑</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="footer wrap mono">
+    <span>© <span id="year">2026</span> Nathnael Dejene</span>
+    <span>Addis Ababa, Ethiopia</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <div class="tip mono" id="tip" role="tooltip" hidden></div>
+
+  <script src="../js/main.js" defer></script>
+  <script src="../js/charts.js" defer></script>
+</body>
+</html>

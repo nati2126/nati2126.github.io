@@ -1,4 +1,5 @@
-/* Page behaviour: theme, clock, navigation, reveal-on-scroll, copy, MiniTor diagram. */
+/* Page behaviour: theme, clock, navigation, reveal-on-scroll, copy, results count-up,
+   and the project figures (service, RAG verdicts, PortPilot pipeline, demo video). */
 (function () {
   'use strict';
 
@@ -121,121 +122,6 @@
     });
   });
 
-  /* ─── MiniTor route diagram ─────────────────────────── */
-  // A packet wrapped in three layers moves Client → Entry → Middle → Exit → Destination.
-  // Each relay peels one layer. Positions are read from the DOM, so the same code
-  // drives the horizontal (desktop) and vertical (mobile) layouts.
-
-  var route = document.getElementById('route');
-  var packet = document.getElementById('packet');
-  var stateEl = document.getElementById('route-state');
-  if (route && packet) {
-    var stops = Array.prototype.slice.call(route.querySelectorAll('.stop'));
-    var layers = [
-      packet.querySelector('.layer--3'),
-      packet.querySelector('.layer--2'),
-      packet.querySelector('.layer--1')
-    ];
-    var STATES = ['client: wrap ×3', 'entry: peel layer 1', 'middle: peel layer 2', 'exit: peel layer 3', 'delivered'];
-    var HOLD = 900;    // ms paused at each stop
-    var TRAVEL = 1100; // ms between stops
-    var points = [];
-    var visible = false;
-    var startTime = 0;
-    var rafId = 0;
-
-    var LANE = 22; // distance from a node's edge to the packet lane (matches the CSS lane)
-    var measure = function () {
-      var box = route.getBoundingClientRect();
-      var rects = stops.map(function (s) { return s.querySelector('.node').getBoundingClientRect(); });
-      // stacked layout on narrow screens: lane runs to the right of the nodes
-      var vertical = rects.length > 1 && rects[1].top - rects[0].top > rects[0].height / 2;
-      points = rects.map(function (n) {
-        return vertical
-          ? { x: n.left - box.left + n.width + LANE, y: n.top - box.top + n.height / 2 }
-          : { x: n.left - box.left + n.width / 2, y: n.bottom - box.top + LANE };
-      });
-    };
-
-    var place = function (x, y) {
-      packet.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
-    };
-
-    var setStop = function (i) {
-      stops.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
-      // layers peeled so far: relays 1..3 each remove one
-      layers.forEach(function (l, k) { l.classList.toggle('is-peeled', k < Math.min(i, 3)); });
-      if (stateEl) stateEl.textContent = STATES[i];
-    };
-
-    var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-
-    var segment = HOLD + TRAVEL;
-    var cycle = segment * (stops.length - 1) + HOLD * 2;
-    var lastStop = -1;
-
-    var frame = function (now) {
-      if (!visible) { rafId = 0; return; }
-      var t = (now - startTime) % cycle;
-      var idx = Math.floor(t / segment);
-      var local = t - idx * segment;
-
-      if (idx >= stops.length - 1) {
-        // resting at destination
-        idx = stops.length - 1;
-        local = 0;
-      }
-
-      var stopNow = local < HOLD ? idx : -1;
-      if (stopNow !== -1 && stopNow !== lastStop) {
-        setStop(stopNow);
-        lastStop = stopNow;
-      }
-      if (stopNow === -1) {
-        stops.forEach(function (s) { s.classList.remove('is-active'); });
-        lastStop = -1;
-      }
-
-      var a = points[idx];
-      var b = points[Math.min(idx + 1, points.length - 1)];
-      var p = local < HOLD ? 0 : ease((local - HOLD) / TRAVEL);
-      place(a.x + (b.x - a.x) * p, a.y + (b.y - a.y) * p);
-
-      rafId = requestAnimationFrame(frame);
-    };
-
-    var showStatic = function () {
-      measure();
-      place(points[0].x, points[0].y);
-      setStop(0);
-      if (stateEl) stateEl.textContent = 'client: wrap ×3';
-      route.classList.add('is-live');
-    };
-
-    measure();
-    window.addEventListener('resize', function () { measure(); if (reducedMotion.matches) showStatic(); });
-
-    if (reducedMotion.matches || !('IntersectionObserver' in window)) {
-      showStatic();
-    } else {
-      new IntersectionObserver(function (entries) {
-        visible = entries[0].isIntersecting;
-        if (visible) {
-          if (rafId) cancelAnimationFrame(rafId);
-          measure();
-          place(points[0].x, points[0].y);
-          route.classList.add('is-live');
-          // restart the cycle each time the diagram comes into view
-          startTime = performance.now();
-          lastStop = -1;
-          rafId = requestAnimationFrame(frame);
-        }
-      }, { threshold: 0.3 }).observe(route);
-    }
-
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-  }
-
   /* ─── Portrait: resolve from coarse pixels, then "detect" ── */
 
   var portrait = document.getElementById('portrait');
@@ -323,10 +209,10 @@
     var resPrecision = document.getElementById('res-precision');
     var resMs = document.getElementById('res-ms');
     var BACKENDS = [
-      { b: 'tensorrt', p: 'fp16', d: 'cuda', ms: '13.84' },
-      { b: 'onnxruntime', p: 'fp32', d: 'cuda', ms: '18.99' },
-      { b: 'openvino', p: 'int8', d: 'cpu', ms: '32.17' },
-      { b: 'pytorch', p: 'fp32', d: 'cpu', ms: '92.61' }
+      { b: 'tensorrt', p: 'fp16', d: 'cuda', ms: '3.98' },
+      { b: 'onnxruntime', p: 'fp32', d: 'cuda', ms: '15.94' },
+      { b: 'openvino', p: 'int8', d: 'cpu', ms: '33.72' },
+      { b: 'pytorch', p: 'fp32', d: 'cpu', ms: '73.00' }
     ];
     var pass = 0;
     var timers = [];
@@ -396,112 +282,203 @@
     }
   }
 
-  /* ─── Thinking in Loops: Sudoku refined by one block ── */
-  // Illustrative run: the same block is applied each loop; cells it changes
-  // flash, rule conflicts are marked, and it halts once p(halt) > 0.999.
+  /* ─── Results row: numbers settle on their value ───── */
+  // The final value is in the HTML; the count only animates toward it.
 
-  var sudoku = document.getElementById('sudoku');
-  if (sudoku) {
-    var SOL = [1, 2, 3, 4, 3, 4, 1, 2, 2, 1, 4, 3, 4, 3, 2, 1];
-    var GIVEN = [0, 3, 5, 10, 12, 15];
-    var LOOPS = [
-      { set: { 1: 2, 2: 3, 4: 3, 6: 1, 7: 2, 8: 2, 9: 3 }, p: 0.041 },
-      { set: { 9: 1, 11: 3, 13: 3, 14: 1 }, p: 0.62 },
-      { set: { 14: 2 }, p: 0.9993 }
+  var counters = document.querySelectorAll('[data-count]');
+  if (counters.length && !reducedMotion.matches && 'IntersectionObserver' in window) {
+    var countUp = function (el) {
+      var to = parseFloat(el.textContent);
+      var from = parseFloat(el.getAttribute('data-from'));
+      var dec = +(el.getAttribute('data-dec') || 0);
+      var t0 = null;
+      var tick = function (now) {
+        if (t0 === null) t0 = now;
+        var k = Math.min(1, (now - t0) / 1400);
+        var e = 1 - Math.pow(1 - k, 3);
+        el.textContent = (from + (to - from) * e).toFixed(dec);
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      el.textContent = from.toFixed(dec);
+      requestAnimationFrame(tick);
+    };
+    var countObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        countObserver.unobserve(entry.target);
+        countUp(entry.target);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (c) { countObserver.observe(c); });
+  }
+
+  /* ─── Run a looping figure only while it is on screen ─ */
+
+  function whileVisible(node, start, stop) {
+    if (!('IntersectionObserver' in window)) return;
+    var running = false;
+    new IntersectionObserver(function (entries) {
+      var vis = entries[0].isIntersecting;
+      if (vis && !running) { running = true; start(); }
+      else if (!vis && running) { running = false; stop(); }
+    }, { threshold: 0.3 }).observe(node);
+  }
+
+  /* ─── RAG Sentinel: retrieve, check versions, verdict ─ */
+  // The first question is the one from the demo recording; the other two are
+  // illustrative. Without motion the first one is shown in its final state.
+
+  var ragq = document.getElementById('ragq');
+  if (ragq && !reducedMotion.matches) {
+    var ragText = document.getElementById('ragq-text');
+    var ragSrc = document.getElementById('ragq-src');
+    var ragState = document.getElementById('ragq-state');
+    var verdicts = document.getElementById('verdicts');
+    var RAG = [
+      { q: 'How many days of paid sick leave do employees get?', v: 'VERIFIED', say: 'verified · 12 days',
+        src: [['sick_leave_policy.md', 'in force', '12 days', 'ok'],
+              ['employee_handbook_2025.md', 'older, lower standing', '10 days', 'stale']] },
+      { q: 'Can unused leave be carried over to next year?', v: 'NEEDS_REVIEW', say: 'needs review · sources disagree',
+        src: [['leave_policy_v2.md', 'in force', 'up to 5 days', 'conflict'],
+              ['hr_faq.md', 'in force', 'not allowed', 'conflict']] },
+      { q: 'How much sick leave do contractors get?', v: 'INSUFFICIENT_EVIDENCE', say: 'refused · no evidence',
+        src: [['sick_leave_policy.md', 'in force', 'employees only', 'none'],
+              ['contractor_faq.md', 'in force', 'no mention', 'none']] }
     ];
-    var THRESHOLD = 0.999;
-    var loopN = document.getElementById('loop-n');
-    var haltP = document.getElementById('halt-p');
-    var haltFill = document.getElementById('halt-fill');
-    var haltState = document.getElementById('halt-state');
-    var demo = document.getElementById('loops-demo');
-    var cells = [];
-    var grid = [];
-    var loopTimers = [];
-    var loopRunning = false;
+    var ragTimers = [];
+    var ragN = 0;
+    var ragLater = function (fn, ms) { ragTimers.push(setTimeout(fn, ms)); };
 
-    for (var c = 0; c < 16; c++) {
-      var cell = document.createElement('span');
-      cell.className = 'sudoku__cell';
-      sudoku.appendChild(cell);
-      cells.push(cell);
-    }
-
-    var conflicts = function () {
-      var bad = {};
-      for (var i = 0; i < 16; i++) {
-        if (!grid[i]) continue;
-        for (var j = i + 1; j < 16; j++) {
-          if (grid[j] !== grid[i]) continue;
-          var sameRow = (i >> 2) === (j >> 2);
-          var sameCol = (i & 3) === (j & 3);
-          var sameBox = ((i >> 3) === (j >> 3)) && (((i & 3) >> 1) === ((j & 3) >> 1));
-          if (sameRow || sameCol || sameBox) { bad[i] = true; bad[j] = true; }
-        }
-      }
-      return bad;
-    };
-
-    var paint = function (changed) {
-      var bad = conflicts();
-      cells.forEach(function (el, i) {
-        el.textContent = grid[i] || '';
-        el.classList.toggle('is-given', GIVEN.indexOf(i) !== -1);
-        el.classList.toggle('is-changed', !!changed[i]);
-        el.classList.toggle('is-conflict', !!bad[i]);
+    var ragRun = function () {
+      ragTimers = [];
+      var sc = RAG[ragN++ % RAG.length];
+      verdicts.classList.add('is-running');
+      verdicts.querySelectorAll('.verdict').forEach(function (v) { v.classList.remove('is-on'); });
+      ragText.textContent = sc.q;
+      ragState.textContent = 'retrieve';
+      ragSrc.textContent = '';
+      ragSrc.className = 'ragq__src is-untagged';
+      var items = sc.src.map(function (d) {
+        var li = document.createElement('li');
+        var code = document.createElement('code'); code.textContent = d[0];
+        var st = document.createElement('span'); st.className = 'ragq__status mono'; st.textContent = d[1];
+        var val = document.createElement('b'); val.className = 'mono'; val.textContent = d[2];
+        li.appendChild(code); li.appendChild(st); li.appendChild(val);
+        ragSrc.appendChild(li);
+        return li;
       });
+      items.forEach(function (li, i) { ragLater(function () { li.classList.add('is-in'); }, 300 + i * 320); });
+      ragLater(function () { ragState.textContent = 'check versions'; ragSrc.classList.remove('is-untagged'); }, 1300);
+      ragLater(function () {
+        ragState.textContent = 'verify evidence';
+        items.forEach(function (li, i) { li.classList.add('is-' + sc.src[i][3]); });
+      }, 2200);
+      ragLater(function () {
+        ragState.textContent = sc.say;
+        verdicts.querySelector('[data-v="' + sc.v + '"]').classList.add('is-on');
+      }, 3100);
+      ragLater(ragRun, 6600);
     };
 
-    var setHalt = function (n, p, state) {
-      loopN.textContent = n;
-      haltP.textContent = p.toFixed(p > 0.99 ? 4 : 3);
-      haltFill.style.transform = 'scaleX(' + p + ')';
-      haltState.textContent = state;
-      demo.classList.toggle('is-halted', state.indexOf('halt') === 0);
-    };
+    whileVisible(ragq, ragRun, function () {
+      ragTimers.forEach(clearTimeout);
+    });
+  }
 
+  /* ─── PortPilot: one library through the pipeline ──── */
+  // Release, build attempts and test results per library are from the
+  // PortPilot README's results table.
+
+  var steps = document.getElementById('steps');
+  if (steps && !reducedMotion.matches) {
+    var portState = document.getElementById('port-state');
+    var stepEls = steps.querySelectorAll('[data-step]');
+    var LIBS = [
+      { n: 'sockpp v1.0.0', builds: 4, tests: '33/33 cases pass' },
+      { n: 'spdlog v1.17.0', builds: 3, tests: '180/180 cases pass' },
+      { n: 'yaml-cpp 0.9.0', builds: 1, tests: '1008/1008 cases pass' },
+      { n: 'paho.mqtt.c v1.3.16', builds: 2, tests: '103/103 programs pass' },
+      { n: 'open62541 v1.5.10', builds: 7, tests: '5029/5187 cases pass' }
+    ];
+    var portTimers = [];
+    var libN = 0;
+    var portLater = function (fn, ms) { portTimers.push(setTimeout(fn, ms)); };
     var reset = function () {
-      grid = SOL.map(function (v, i) { return GIVEN.indexOf(i) !== -1 ? v : 0; });
-      paint({});
-      setHalt(0, 0, 'thinking');
+      stepEls.forEach(function (s) { s.classList.remove('is-lit', 'is-done'); });
     };
 
-    var runLoops = function () {
-      loopTimers = [];
+    var portRun = function () {
+      portTimers = [];
+      var lib = LIBS[libN++ % LIBS.length];
       reset();
-      var t = 900;
-      LOOPS.forEach(function (loop, k) {
-        loopTimers.push(setTimeout(function () {
-          for (var idx in loop.set) grid[idx] = loop.set[idx];
-          paint(loop.set);
-          var halted = loop.p > THRESHOLD;
-          setHalt(k + 1, loop.p, halted ? 'halt at loop ' + (k + 1) : 'p ≤ 0.999 · loop again');
-        }, t));
-        t += 1400;
+      var plan = [
+        ['scan', 700, 'scan · predict configure'],
+        ['fix', 600, 'apply cited rules'],
+        ['generate', 600, 'write qnx-ports layout']
+      ];
+      for (var i = 1; i <= lib.builds; i++) {
+        plan.push(['build', 420, 'qcc build ' + i + '/' + lib.builds + (i < lib.builds ? ' · fix error' : ' · ok')]);
+      }
+      plan.push(['test', 900, lib.tests]);
+      plan.push(['report', 600, 'report.html']);
+
+      var t = 0;
+      plan.forEach(function (p) {
+        portLater(function () {
+          stepEls.forEach(function (s) {
+            if (s.classList.contains('is-lit') && s.getAttribute('data-step') !== p[0]) {
+              s.classList.remove('is-lit');
+              s.classList.add('is-done');
+            }
+          });
+          steps.querySelector('[data-step="' + p[0] + '"]').classList.add('is-lit');
+          portState.textContent = lib.n + ' · ' + p[2];
+        }, t);
+        t += p[1];
       });
-      loopTimers.push(setTimeout(runLoops, t + 2200));
+      portLater(function () {
+        stepEls.forEach(function (s) { s.classList.remove('is-lit'); s.classList.add('is-done'); });
+        portState.textContent = lib.n + ' · built in ' + lib.builds + (lib.builds > 1 ? ' attempts' : ' attempt') + ' · ' + lib.tests;
+      }, t);
+      portLater(portRun, t + 2800);
     };
 
-    var showFinal = function () {
-      grid = SOL.slice();
-      paint({});
-      setHalt(LOOPS.length, LOOPS[LOOPS.length - 1].p, 'halt at loop ' + LOOPS.length);
-    };
-
-    if (reducedMotion.matches || !('IntersectionObserver' in window)) {
-      showFinal();
-    } else {
+    whileVisible(steps, portRun, function () {
+      portTimers.forEach(clearTimeout);
       reset();
+      portState.textContent = 'QNX SDP 8.0 · x86_64 target';
+    });
+  }
+
+  /* ─── Demo recording: play only while visible ──────── */
+  // Muted and looping; a pause button keeps it under the reader's control.
+
+  var video = document.getElementById('rag-video');
+  var videoBtn = document.getElementById('rag-video-btn');
+  if (video && videoBtn) {
+    if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+      video.controls = true;
+    } else {
+      var userPaused = false;
+      var setBtn = function () {
+        videoBtn.textContent = video.paused ? 'play' : 'pause';
+        videoBtn.setAttribute('aria-pressed', String(video.paused));
+      };
+      videoBtn.hidden = false;
+      videoBtn.addEventListener('click', function () {
+        if (video.paused) { userPaused = false; video.play().catch(function () {}); }
+        else { userPaused = true; video.pause(); }
+      });
+      video.addEventListener('play', setBtn);
+      video.addEventListener('pause', setBtn);
       new IntersectionObserver(function (entries) {
-        var vis = entries[0].isIntersecting;
-        if (vis && !loopRunning) {
-          loopRunning = true;
-          runLoops();
-        } else if (!vis && loopRunning) {
-          loopRunning = false;
-          loopTimers.forEach(clearTimeout);
+        if (entries[0].isIntersecting) {
+          if (!userPaused) video.play().catch(function () { video.controls = true; });
+        } else if (!video.paused) {
+          video.pause();
         }
-      }, { threshold: 0.3 }).observe(demo);
+      }, { threshold: 0.5 }).observe(video);
     }
   }
+
 })();

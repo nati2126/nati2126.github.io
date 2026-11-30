@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nathnael Dejene — AI &amp; Computer Vision Engineer</title>
-  <meta name="description" content="Nathnael Dejene is an AI and computer vision engineer in Addis Ababa. He trains, evaluates, optimizes and deploys vision models, currently at the Ethiopian Artificial Intelligence Institute.">
+  <title>Nathnael Dejene — Machine Learning &amp; AI Engineer</title>
+  <meta name="description" content="Nathnael Dejene is a machine learning and AI engineer in Addis Ababa, building computer vision, LLM/RAG and inference systems, currently at the Ethiopian Artificial Intelligence Institute.">
   <meta name="author" content="Nathnael Dejene">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F3F1EC" media="(prefers-color-scheme: light)">
@@ -14,9 +14,13 @@
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nati2126.github.io/">
-  <meta property="og:image" content="https://nati2126.github.io/assets/nathnael.jpg">
-  <meta property="og:title" content="Nathnael Dejene — AI &amp; Computer Vision Engineer">
-  <meta property="og:description" content="Training, evaluating, optimizing and deploying computer vision models. Currently at the Ethiopian Artificial Intelligence Institute.">
+  <meta property="og:image" content="https://nati2126.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nathnael Dejene, Machine Learning &amp; AI Engineer: 4.0 ms TensorRT p50, 0/21 stale answers, 12/12 libraries ported to QNX.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="Nathnael Dejene — Machine Learning &amp; AI Engineer">
+  <meta property="og:description" content="Computer vision, LLM/RAG and inference systems, from model training to fast, tested deployment. Currently at the Ethiopian Artificial Intelligence Institute.">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
@@ -55,7 +59,8 @@
         <a href="#projects"><span>03</span>Projects</a>
         <a href="#toolkit"><span>04</span>Toolkit</a>
         <a href="#education"><span>05</span>Education</a>
-        <a href="#contact"><span>06</span>Contact</a>
+        <a href="#notes"><span>06</span>Notes</a>
+        <a href="#contact"><span>07</span>Contact</a>
       </nav>
 
       <div class="nav__meta">
@@ -76,7 +81,8 @@
         <a href="#projects"><span>03</span>Projects</a>
         <a href="#toolkit"><span>04</span>Toolkit</a>
         <a href="#education"><span>05</span>Education</a>
-        <a href="#contact"><span>06</span>Contact</a>
+        <a href="#notes"><span>06</span>Notes</a>
+        <a href="#contact"><span>07</span>Contact</a>
       </nav>
     </div>
   </header>
@@ -86,18 +92,16 @@
     <!-- ─── Hero ─────────────────────────────────────────── -->
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero__head">
-        <p class="kicker mono">AI &amp; Computer Vision Engineer <span class="sep">/</span> Train <span class="sep">·</span> Evaluate <span class="sep">·</span> Optimize <span class="sep">·</span> Deploy</p>
+        <p class="kicker mono">Machine Learning &amp; AI Engineer <span class="sep">/</span> Train <span class="sep">·</span> Evaluate <span class="sep">·</span> Optimize <span class="sep">·</span> Deploy</p>
         <h1 id="hero-title" class="hero__title">Nathnael<br>Dejene</h1>
       </div>
 
       <div class="hero__intro">
         <p class="hero__lede">
-          AI and computer vision engineer with an M.Sc. in Computer Engineering and a
-          strong software engineering foundation. Experienced across the full model
-          lifecycle (training, evaluation, optimization and deployment), with a focus on
-          reliable, well-tested systems that perform under real-world constraints.
-          Comfortable moving between research and production, and explaining technical
-          decisions clearly.
+          ML and software engineer with an M.Sc. in Computer Engineering, building
+          computer vision, LLM/RAG and inference systems, from model training to fast,
+          tested deployment. Currently deploying models to production at the Ethiopian
+          Artificial Intelligence Institute.
         </p>
         <div class="hero__actions">
           <a class="btn btn--solid" href="#projects">Selected work <span aria-hidden="true">↓</span></a>
@@ -109,8 +113,31 @@
         <div><dt class="mono">Based in</dt><dd>Addis Ababa, Ethiopia</dd></div>
         <div><dt class="mono">Now</dt><dd>Computer Vision Engineer, EAII</dd></div>
         <div><dt class="mono">Education</dt><dd>M.Sc. Computer Engineering, AASTU</dd></div>
-        <div><dt class="mono">Stack</dt><dd>PyTorch · TensorRT · FastAPI</dd></div>
+        <div><dt class="mono">Stack</dt><dd>PyTorch · TensorRT · vLLM · LangGraph</dd></div>
       </dl>
+
+      <ul class="proof" aria-label="Headline results">
+        <li><a href="#vim">
+          <span class="proof__fig"><span data-count data-from="73" data-dec="1">4.0</span> ms</span>
+          <span class="proof__label">YOLOv8 on TensorRT FP16, median latency (73 ms on CPU PyTorch)</span>
+          <span class="proof__proj mono">Vision Inference <span aria-hidden="true">↓</span></span>
+        </a></li>
+        <li><a href="#rag-sentinel">
+          <span class="proof__fig"><span data-count data-from="5">0</span>/21</span>
+          <span class="proof__label">stale answers, down from 5 for plain RAG</span>
+          <span class="proof__proj mono">RAG Sentinel <span aria-hidden="true">↓</span></span>
+        </a></li>
+        <li><a href="#portpilot">
+          <span class="proof__fig"><span data-count data-from="0">12</span>/12</span>
+          <span class="proof__label">C/C++ libraries ported to QNX 8.0, 10 with no port before</span>
+          <span class="proof__proj mono">PortPilot <span aria-hidden="true">↓</span></span>
+        </a></li>
+        <li><a href="#beflearn">
+          <span class="proof__fig">−<span data-count data-from="0" data-dec="1">69.3</span>%</span>
+          <span class="proof__label">federated communication, within 1 pp of unpruned accuracy</span>
+          <span class="proof__proj mono">BEFLearn · M.Sc. thesis <span aria-hidden="true">↓</span></span>
+        </a></li>
+      </ul>
     </section>
 
     <!-- ─── 01 Profile ───────────────────────────────────── -->
@@ -123,7 +150,7 @@
       <div class="section__body profile">
         <div class="prose" data-reveal>
           <p class="lead">
-            I'm Nathnael, an AI and computer vision engineer.
+            I'm Nathnael, a machine learning and AI engineer.
           </p>
           <p>
             I'm drawn to problems that sit between research and everyday engineering,
@@ -168,9 +195,9 @@
           <p class="label mono">Areas of focus</p>
           <ol>
             <li><span class="mono">a</span>Computer vision</li>
-            <li><span class="mono">b</span>Machine learning research</li>
-            <li><span class="mono">c</span>Software engineering</li>
-            <li><span class="mono">d</span>Clear technical writing</li>
+            <li><span class="mono">b</span>LLMs, RAG &amp; agents</li>
+            <li><span class="mono">c</span>Inference &amp; deployment</li>
+            <li><span class="mono">d</span>Machine learning research</li>
           </ol>
         </aside>
       </div>
@@ -193,26 +220,42 @@
             <h3 class="role__title">Computer Vision Engineer</h3>
             <p class="role__org">Ethiopian Artificial Intelligence Institute (EAII) · Addis Ababa</p>
             <ul class="role__list">
-              <li>Build and optimize computer vision systems in Python and PyTorch, and the FastAPI services that deploy them.</li>
+              <li>Deploy 5+ models to production as FastAPI services on Kubernetes and in the cloud, including LLM serving with vLLM.</li>
+              <li>Optimize computer vision models in Python and PyTorch, cutting latency by up to 20%, with experiments tracked in MLflow.</li>
               <li>Evaluate model outputs to isolate failure cases and improve reliability before deployment.</li>
-              <li>Conduct applied computer vision research alongside engineering work, moving prototypes into production.</li>
             </ul>
             <ul class="tags" aria-label="Stack">
-              <li>Python</li><li>PyTorch</li><li>FastAPI</li><li>Docker</li><li>Linux</li>
+              <li>Python</li><li>PyTorch</li><li>FastAPI</li><li>Kubernetes</li><li>vLLM</li><li>MLflow</li>
             </ul>
           </div>
         </article>
 
         <article class="role" data-reveal>
           <div class="role__when mono">
-            <span>2025</span>
+            <span>Nov 2026</span>
+          </div>
+          <div class="role__main">
+            <h3 class="role__title">AI Trainer</h3>
+            <p class="role__org">Ethiopian Public Health Institute (EPHI) · AI Capacity-Building Programme</p>
+            <ul class="role__list">
+              <li>Trained EPHI, ATI and Ministry of Agriculture researchers and staff on applied AI for research and data analysis.</li>
+            </ul>
+            <ul class="tags" aria-label="Areas">
+              <li>Teaching</li><li>Applied AI</li><li>Data analysis</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role" data-reveal>
+          <div class="role__when mono">
+            <span>2025 · 6 months</span>
             <span>Remote</span>
           </div>
           <div class="role__main">
-            <h3 class="role__title">Behavioral Data &amp; Architecture-Strategy Annotation</h3>
+            <h3 class="role__title">AI Model Evaluation (Contract)</h3>
             <p class="role__org">Revelo</p>
             <ul class="role__list">
-              <li>Rated how AI models approach and solve technical problems against detailed expert rubrics.</li>
+              <li>Scored AI models' technical reasoning against detailed expert rubrics.</li>
               <li>Wrote expert-level reasoning for machine learning tasks used to train and evaluate AI models.</li>
             </ul>
             <ul class="tags" aria-label="Areas">
@@ -227,7 +270,7 @@
           </div>
           <div class="role__main">
             <h3 class="role__title">Engineering Intern</h3>
-            <p class="role__org">Gibe III Hydroelectric Power Station</p>
+            <p class="role__org">Ethiopian Electric Power · Gibe III Hydroelectric Power Station</p>
             <ul class="role__list">
               <li>Designed a microcontroller temperature controller in C++ for the generator excitation (SCR) cabinet. An RTD sensor switches the cooling fans through relays between high and low set points, even after shutdown.</li>
               <li>Worked hands-on with SCADA, PLC and excitation control systems for power-generation equipment.</li>
@@ -249,6 +292,15 @@
 
       <div class="section__body">
 
+        <ol class="pindex" data-reveal aria-label="Project index">
+          <li><a href="#vim"><span class="pindex__n mono">03.1</span><b>Vision Inference Microservice</b><span class="pindex__what">YOLOv8 served on four inference engines, benchmarked</span><span class="pindex__kind mono">Inference</span></a></li>
+          <li><a href="#rag-sentinel"><span class="pindex__n mono">03.2</span><b>RAG Sentinel</b><span class="pindex__what">RAG that refuses stale or unsupported answers</span><span class="pindex__kind mono">LLMs</span></a></li>
+          <li><a href="#portpilot"><span class="pindex__n mono">03.3</span><b>PortPilot</b><span class="pindex__what">Linux C/C++ libraries to tested QNX 8.0 ports</span><span class="pindex__kind mono">Dev tools</span></a></li>
+          <li><a href="#beflearn"><span class="pindex__n mono">03.4</span><b>BEFLearn</b><span class="pindex__what">Bandwidth-aware pruning for federated learning</span><span class="pindex__kind mono">M.Sc. thesis</span></a></li>
+          <li><a href="#loops"><span class="pindex__n mono">03.5</span><b>Thinking in Loops</b><span class="pindex__what">A 204K-parameter transformer that learns when to stop</span><span class="pindex__kind mono">Research</span></a></li>
+          <li><a href="#minitor"><span class="pindex__n mono">03.6</span><b>MiniTor</b><span class="pindex__what">Tor-style onion routing with AES-GCM at every hop</span><span class="pindex__kind mono">Security</span></a></li>
+        </ol>
+
         <!-- 03.1 Vision Inference Microservice -->
         <article class="project" id="vim" data-reveal>
           <div class="project__head">
@@ -257,9 +309,21 @@
             <p class="project__sub">One YOLOv8 detection API, four inference backends, and a reproducible benchmark of accuracy, latency and memory across them.</p>
           </div>
 
+          <figure class="figure shot-fig">
+            <div class="figure__bar mono">
+              <span>fig. 1 — real output, boxes drawn from the API's JSON response</span>
+              <span>TensorRT FP16 · CUDA</span>
+            </div>
+            <picture>
+              <source srcset="assets/work/vision-demo.webp" type="image/webp">
+              <img class="shot" src="assets/work/vision-demo.jpg" width="1377" height="584" loading="lazy" decoding="async"
+                   alt="Detections returned by the API on the TensorRT backend: a street scene with a bus and four people, and a photo of two men in suits, each box labelled with its class and confidence.">
+            </picture>
+          </figure>
+
           <div class="figure svc-fig" aria-label="Diagram: a POST request to /api/v1/detect passes down through the endpoint, service and model layers, runs on one of four backends, and returns JSON detections.">
             <div class="figure__bar mono">
-              <span>fig. 1 — one request through the service</span>
+              <span>fig. 2 — one request through the service</span>
               <span class="figure__state" id="svc-state">idle</span>
             </div>
             <div class="svc" id="svc">
@@ -301,7 +365,7 @@
 <span class="ln">  "metadata": {</span>
 <span class="ln">    "backend": <em id="res-backend">"tensorrt"</em>,</span>
 <span class="ln">    "precision": <em id="res-precision">"fp16"</em>,</span>
-<span class="ln">    "inference_ms": <em id="res-ms">13.84</em></span>
+<span class="ln">    "inference_ms": <em id="res-ms">3.98</em></span>
 <span class="ln">  }</span>
 <span class="ln">}</span></pre>
               </div>
@@ -311,56 +375,57 @@
 
           <div class="figure chart-fig">
             <div class="figure__bar mono">
-              <span>fig. 2 — benchmark, yolov8n · 640 · batch 1 · coco128</span>
+              <span>fig. 3 — benchmark, yolov8n · 640 · batch 1</span>
               <span>i9-14900HX · RTX 4070 Laptop</span>
             </div>
             <div class="chart-pair">
-              <div class="chart" data-chart="bars" data-label-cols="3" data-value="3" data-max="100" data-unit=" ms" data-highlight="0"
-                   data-title="Mean latency per image" data-sub="lower is better · TensorRT FP16 is 6.7× faster than PyTorch on CPU">
+              <div class="chart" data-chart="bars" data-label-cols="3" data-value="3" data-max="80" data-unit=" ms" data-highlight="0"
+                   data-title="Median latency per image" data-sub="lower is better · TensorRT FP16 is 3.6× faster than PyTorch on the same GPU">
                 <table class="chart__table">
-                  <caption>Mean latency per image by backend</caption>
-                  <thead><tr><th>Backend</th><th>Device</th><th>Precision</th><th>Mean latency (ms)</th><th>Throughput (img/s)</th><th>mAP50-95</th><th>Size (MB)</th></tr></thead>
+                  <caption>Median latency per image by backend</caption>
+                  <thead><tr><th>Backend</th><th>Device</th><th>Precision</th><th>p50 latency (ms)</th><th>Throughput (img/s)</th><th>mAP50-95 (val2017)</th><th>Size (MB)</th></tr></thead>
                   <tbody>
-                    <tr><td>TensorRT</td><td>CUDA</td><td>FP16</td><td>13.84</td><td>72.2</td><td>0.444</td><td>9.4</td></tr>
-                    <tr><td>ONNX Runtime</td><td>CUDA</td><td>FP32</td><td>18.99</td><td>52.7</td><td>0.443</td><td>12.8</td></tr>
-                    <tr><td>PyTorch</td><td>CUDA</td><td>FP32</td><td>22.77</td><td>43.9</td><td>0.448</td><td>6.5</td></tr>
-                    <tr><td>OpenVINO</td><td>CPU</td><td>INT8</td><td>32.17</td><td>31.1</td><td>0.430</td><td>4.4</td></tr>
-                    <tr><td>ONNX Runtime</td><td>CPU</td><td>FP32</td><td>40.44</td><td>24.7</td><td>0.444</td><td>12.8</td></tr>
-                    <tr><td>OpenVINO</td><td>CPU</td><td>FP32</td><td>45.33</td><td>22.1</td><td>0.444</td><td>12.9</td></tr>
-                    <tr><td>ONNX Runtime</td><td>CPU</td><td>INT8</td><td>51.36</td><td>19.5</td><td>0.430</td><td>3.7</td></tr>
-                    <tr><td>PyTorch</td><td>CPU</td><td>FP32</td><td>92.61</td><td>10.8</td><td>0.448</td><td>6.5</td></tr>
+                    <tr><td>TensorRT</td><td>CUDA</td><td>FP16</td><td>3.98</td><td>249.8</td><td>0.367</td><td>9.4</td></tr>
+                    <tr><td>PyTorch</td><td>CUDA</td><td>FP32</td><td>14.38</td><td>69.4</td><td>0.367</td><td>6.5</td></tr>
+                    <tr><td>ONNX Runtime</td><td>CUDA</td><td>FP32</td><td>15.94</td><td>62.9</td><td>0.367</td><td>12.7</td></tr>
+                    <tr><td>OpenVINO</td><td>CPU</td><td>INT8</td><td>33.72</td><td>30.9</td><td>0.356</td><td>4.3</td></tr>
+                    <tr><td>ONNX Runtime</td><td>CPU</td><td>FP32</td><td>40.91</td><td>24.5</td><td>0.367</td><td>12.7</td></tr>
+                    <tr><td>OpenVINO</td><td>CPU</td><td>FP32</td><td>45.45</td><td>21.7</td><td>0.367</td><td>12.9</td></tr>
+                    <tr><td>ONNX Runtime</td><td>CPU</td><td>INT8</td><td>51.32</td><td>19.6</td><td>0.356</td><td>3.5</td></tr>
+                    <tr><td>PyTorch</td><td>CPU</td><td>FP32</td><td>73.00</td><td>13.6</td><td>0.367</td><td>6.5</td></tr>
                   </tbody>
                 </table>
               </div>
 
-              <div class="chart" data-chart="bars" data-value="1" data-max="0.5" data-highlight="2"
-                   data-title="Finding the INT8 bug" data-sub="mAP50-95, ONNX Runtime on CPU">
+              <div class="chart" data-chart="bars" data-value="1" data-max="0.4" data-highlight="2"
+                   data-title="Finding the INT8 bug" data-sub="mAP50-95 on COCO val2017, ONNX Runtime on CPU">
                 <table class="chart__table">
                   <caption>Accuracy of INT8 variants against FP32</caption>
                   <thead><tr><th>Variant</th><th>mAP50-95</th><th>Size (MB)</th></tr></thead>
                   <tbody>
-                    <tr><td>FP32 baseline</td><td>0.444</td><td>12.8</td></tr>
-                    <tr data-note="every score rounds to 0"><td>INT8, whole graph</td><td>0.000</td><td>3.6</td></tr>
-                    <tr><td>INT8, FP32 decode tail</td><td>0.430</td><td>3.7</td></tr>
+                    <tr><td>FP32 baseline</td><td>0.367</td><td>12.7</td></tr>
+                    <tr data-note="every score rounds to 0"><td>INT8, whole graph</td><td>0.000</td><td>3.5</td></tr>
+                    <tr><td>INT8, FP32 decode tail</td><td>0.356</td><td>3.5</td></tr>
                   </tbody>
                 </table>
                 <p class="chart__story">
                   YOLOv8's last Concat joins box coordinates (0–640 px) with class scores (0–1).
-                  One UInt8 scale for both rounds every score to zero. Keeping the 24 decode
-                  nodes in FP32 restores accuracy, and 63 of 64 convolutions stay INT8 at
-                  <strong>3.5× smaller</strong>.
+                  One UInt8 scale for both has a step of about 2.5, so every score rounds to
+                  zero. Keeping the decode tail in FP32 restores accuracy while 63 of 64
+                  convolutions stay INT8, at <strong>3.6× smaller</strong>.
                 </p>
               </div>
             </div>
-            <p class="figure__note mono">Single-laptop results on a 128-image set; differences around 0.01 mAP aren't meaningful. Hover a bar for details.</p>
+            <p class="figure__note mono">Latency and throughput on one laptop (coco128, batch 1); accuracy on the full COCO val2017 set (5,000 images), scored with pycocotools. Hover a bar for details.</p>
           </div>
 
           <div class="project__cols">
             <ul class="project__list">
               <li>Built a YOLOv8 detection API that serves one endpoint from PyTorch, ONNX Runtime, OpenVINO or TensorRT, chosen by configuration, with a reproducible accuracy, latency and memory benchmark across backends.</li>
-              <li>TensorRT FP16 reached 13.8 ms per image (72 img/s), 6.7× faster than PyTorch on CPU with no accuracy loss.</li>
-              <li>Traced a naive INT8 model scoring 0 mAP to box coordinates and class scores sharing one quantization scale. Keeping the decode tail in FP32 recovered 0.430 mAP50-95 (FP32: 0.444) at 3.5× smaller size.</li>
-              <li>Layered FastAPI app with Pydantic v2 and structured logging; ruff, strict mypy and pytest run in GitHub Actions CI.</li>
+              <li>TensorRT FP16 with GPU pre- and post-processing reached 4.0 ms p50, 3.6× faster than PyTorch on the same GPU at identical accuracy (0.367 mAP50-95, full COCO val2017).</li>
+              <li>Dynamic batching adds 16–23% CPU throughput, and load shedding (503 past 64 requests in flight) cut median latency at 256 clients from 7.2 s to 1.9 s.</li>
+              <li>Traced a naive INT8 model scoring 0 mAP to box coordinates and class scores sharing one quantization scale. Keeping the last layers in FP32 gave a 3.6× smaller model for 0.011 mAP.</li>
+              <li>Post-processing matches ultralytics bit for bit and the mAP code matches pycocotools; ruff, strict mypy, pytest and a Docker build run in GitHub Actions CI.</li>
             </ul>
             <div class="project__meta">
               <ul class="tags"><li>FastAPI</li><li>TensorRT</li><li>OpenVINO</li><li>ONNX Runtime</li><li>Docker</li></ul>
@@ -369,17 +434,167 @@
           </div>
         </article>
 
-        <!-- 03.2 BEFLearn -->
+        <!-- 03.2 RAG Sentinel -->
+        <article class="project" id="rag-sentinel" data-reveal>
+          <div class="project__head">
+            <p class="project__idx mono">03.2 — LLMs / Retrieval</p>
+            <h3 class="project__title">RAG Sentinel</h3>
+            <p class="project__sub">A version-aware RAG system that knows when its documents disagree, and says so instead of guessing.</p>
+          </div>
+
+          <figure class="figure shot-fig">
+            <div class="figure__bar mono">
+              <span>fig. 4 — the app: one question, plain RAG against RAG Sentinel</span>
+              <button class="figure__btn mono" id="rag-video-btn" type="button" aria-pressed="false" hidden>pause</button>
+            </div>
+            <video class="shot" id="rag-video" muted loop playsinline preload="none" width="960" height="600"
+                   poster="assets/work/rag-sentinel-demo-poster.jpg"
+                   aria-label="Screen recording: plain RAG answers 10 days of sick leave from an outdated handbook; RAG Sentinel answers 12 days, verified and cited from the policy in force, then shows the evaluation charts.">
+              <source src="assets/work/rag-sentinel-demo.webm" type="video/webm">
+              <source src="assets/work/rag-sentinel-demo.mp4" type="video/mp4">
+            </video>
+          </figure>
+
+          <div class="figure rag-fig">
+            <div class="figure__bar mono">
+              <span>fig. 5 — every answer comes with a verdict</span>
+              <span class="figure__state" id="ragq-state">verified</span>
+            </div>
+            <div class="ragq" id="ragq" aria-hidden="true">
+              <p class="ragq__q"><span class="ragq__tag mono">Q</span><span id="ragq-text">How many days of paid sick leave do employees get?</span></p>
+              <ol class="ragq__src" id="ragq-src">
+                <li class="is-in is-ok"><code>sick_leave_policy.md</code><span class="ragq__status mono">in force</span><b class="mono">12 days</b></li>
+                <li class="is-in is-stale"><code>employee_handbook_2025.md</code><span class="ragq__status mono">older, lower standing</span><b class="mono">10 days</b></li>
+              </ol>
+            </div>
+            <ol class="verdicts" id="verdicts" aria-label="The three verdicts RAG Sentinel can return">
+              <li class="verdict verdict--ok is-on" data-v="VERIFIED"><b class="mono">VERIFIED</b><span>Explicit evidence rules pass, from a source that is in force.</span></li>
+              <li class="verdict" data-v="NEEDS_REVIEW"><b class="mono">NEEDS_REVIEW</b><span>Sources conflict or are outdated; the conflicting sources are returned.</span></li>
+              <li class="verdict" data-v="INSUFFICIENT_EVIDENCE"><b class="mono">INSUFFICIENT_EVIDENCE</b><span>The documents don't answer the question, so it refuses.</span></li>
+            </ol>
+            <div class="chart-pair">
+              <div class="chart" data-chart="bars" data-value="1" data-max="81" data-highlight="1"
+                   data-title="Reliable answers" data-sub="higher is better · of 81 held-out questions">
+                <table class="chart__table">
+                  <caption>Reliable answers, plain RAG against RAG Sentinel</caption>
+                  <thead><tr><th>System</th><th>Reliable answers (of 81)</th></tr></thead>
+                  <tbody>
+                    <tr><td>Plain RAG</td><td>66</td></tr>
+                    <tr><td>RAG Sentinel</td><td>74</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="chart" data-chart="bars" data-value="1" data-max="21" data-highlight="1"
+                   data-title="Stale answers given" data-sub="lower is better · of 21 questions with an outdated source">
+                <table class="chart__table">
+                  <caption>Stale answers, plain RAG against RAG Sentinel</caption>
+                  <thead><tr><th>System</th><th>Stale answers (of 21)</th></tr></thead>
+                  <tbody>
+                    <tr><td>Plain RAG</td><td>5</td></tr>
+                    <tr data-note="never answers from a superseded version"><td>RAG Sentinel</td><td>0</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="figure__note mono">Top: the sick-leave question is the one from the recording above; the other two questions are illustrative. Charts: each question set was run once after development; gain in reliable answers +9.9 pts (95% CI +4.6 to +15.7). Hover a bar for details.</p>
+          </div>
+
+          <div class="project__cols">
+            <ul class="project__list">
+              <li>Built a local RAG system that tracks which document version is in force, flags conflicting and outdated copies, ranks sources by trust, and answers only when explicit evidence rules pass.</li>
+              <li>On 81 held-out questions, raised reliable answers from 66 to 74 (+9.9 pts, 95% CI +4.6 to +15.7) and cut stale answers from 5/21 to 0/21.</li>
+              <li>On a later held-out set of 55 questions over 17 real government documents, stale answers fell from 8/30 to 1/30.</li>
+              <li>Runs fully offline (Ollama, Qdrant, cross-encoder reranking) and exposes six read-only MCP tools, so agents can call its verification directly. Its limits are measured and stated in the evaluation report.</li>
+            </ul>
+            <div class="project__meta">
+              <ul class="tags"><li>LangGraph</li><li>Qdrant</li><li>Ollama</li><li>FastAPI</li><li>MCP</li></ul>
+              <a class="link mono" href="https://github.com/nati2126/rag-sentinel" target="_blank" rel="noopener">Source on GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03.3 PortPilot -->
+        <article class="project" id="portpilot" data-reveal>
+          <div class="project__head">
+            <p class="project__idx mono">03.3 — Developer tools / Embedded</p>
+            <h3 class="project__title">PortPilot</h3>
+            <p class="project__sub">One command from a GitHub URL to a tested QNX 8.0 port of a Linux C/C++ library.</p>
+          </div>
+
+          <div class="figure port-fig">
+            <div class="figure__bar mono">
+              <span>fig. 6 — portpilot port &lt;github-url&gt;</span>
+              <span class="figure__state" id="port-state" aria-live="off">QNX SDP 8.0 · x86_64 target</span>
+            </div>
+            <ol class="steps mono" id="steps" aria-label="PortPilot pipeline">
+              <li data-step="scan"><b>scan</b><span>predict the CMake configure step from the SDP</span></li>
+              <li data-step="fix"><b>fix</b><span>apply known fixes, each citing a rule</span></li>
+              <li data-step="generate"><b>generate</b><span>port in the qnx-ports layout</span></li>
+              <li data-step="build"><b>build</b><span>qcc; parse errors, fix, rebuild</span></li>
+              <li data-step="test"><b>test</b><span>the library's own tests, on target</span></li>
+              <li data-step="report"><b>report</b><span>every change with its reason</span></li>
+            </ol>
+            <div class="stats">
+              <div class="stat">
+                <span class="stat__fig">12/12</span>
+                <span class="stat__label">libraries built for QNX 8.0</span>
+                <span class="stat__ctx mono">10 had no QNX port anywhere</span>
+              </div>
+              <div class="stat">
+                <span class="stat__fig">7</span>
+                <span class="stat__label">tested on a QNX 8.0 target</span>
+                <span class="stat__ctx mono">e.g. yaml-cpp 1008/1008 · spdlog 180/180 cases</span>
+              </div>
+              <div class="stat">
+                <span class="stat__fig">42/44</span>
+                <span class="stat__label">CMake checks predicted correctly</span>
+                <span class="stat__ctx mono">on nng, against the real QNX CMakeCache, 0 wrong</span>
+              </div>
+            </div>
+            <div class="chart port-chart" data-chart="bars" data-value="1" data-max="32" data-highlight="2"
+                 data-title="What the local model adds" data-sub="compile errors fixed, of 32 · qwen2.5-coder 7B on Ollama, offline">
+              <table class="chart__table">
+                <caption>Compile errors fixed by rules and by the local model</caption>
+                <thead><tr><th>Condition</th><th>Errors fixed (of 32)</th></tr></thead>
+                <tbody>
+                  <tr><td>Rules only</td><td>17</td></tr>
+                  <tr data-note="fixes nothing"><td>AI, no QNX facts</td><td>0</td></tr>
+                  <tr><td>AI, with QNX facts</td><td>6</td></tr>
+                </tbody>
+              </table>
+              <p class="chart__story">
+                The model is only useful with QNX facts from the knowledge base and SDP index.
+                An AI edit is kept only if the rebuild shows the error gone and no new error,
+                and all 6 fixes were <strong>reviewed by hand and correct</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="project__cols">
+            <ul class="project__list">
+              <li>Built a CLI that ports C/C++ libraries to QNX 8.0 from a GitHub URL: predicts the CMake configure step from the QNX SDP, applies cited fix rules, builds with qcc and runs the library's own tests on a QNX target.</li>
+              <li>Ported 12/12 libraries from their latest upstream release (10 with no QNX port), 7 of them tested on target.</li>
+              <li>A local-LLM fixer keeps only rebuild-verified edits, so nothing leaves the machine and no unverified change ships.</li>
+              <li>Opened upstream port PRs to the official qnx-ports/build-files repository: <a class="link" href="https://github.com/qnx-ports/build-files/pull/347" target="_blank" rel="noopener">sockpp</a>, <a class="link" href="https://github.com/qnx-ports/build-files/pull/348" target="_blank" rel="noopener">yaml-cpp</a> and <a class="link" href="https://github.com/qnx-ports/build-files/pull/349" target="_blank" rel="noopener">spdlog</a>.</li>
+            </ul>
+            <div class="project__meta">
+              <ul class="tags"><li>Python</li><li>CMake</li><li>QNX 8.0</li><li>Cross-compilation</li><li>Ollama</li></ul>
+              <a class="link mono" href="https://github.com/nati2126/portpilot" target="_blank" rel="noopener">Source on GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03.4 BEFLearn -->
         <article class="project" id="beflearn" data-reveal>
           <div class="project__head">
-            <p class="project__idx mono">03.2 — M.Sc. thesis / Federated learning</p>
+            <p class="project__idx mono">03.4 — M.Sc. thesis / Federated learning</p>
             <h3 class="project__title">BEFLearn</h3>
             <p class="project__sub">One-shot nested pruning that sizes each federated client's model to its bandwidth.</p>
           </div>
 
           <div class="figure tiers-fig">
             <div class="figure__bar mono">
-              <span>fig. 3 — nested sub-models, pruned once on the server</span>
+              <span>fig. 7 — nested sub-models, pruned once on the server</span>
               <span>CIFAR-10 · VGG-11-BN · 10 clients · 20 rounds</span>
             </div>
             <div class="tiers" id="tiers">
@@ -440,114 +655,36 @@
           </div>
         </article>
 
-        <!-- 03.3 Thinking in Loops -->
-        <article class="project" id="loops" data-reveal>
-          <div class="project__head">
-            <p class="project__idx mono">03.3 — Research / Transformers</p>
-            <h3 class="project__title">Thinking in Loops</h3>
-            <p class="project__sub">A Universal Transformer that solves 4×4 Sudoku by reapplying one shared block, and learns when to stop.</p>
-          </div>
-
-          <div class="figure loops-fig">
-            <div class="figure__bar mono">
-              <span>fig. 4 — one block, applied until the halting head is sure</span>
-              <span>204K params</span>
-            </div>
-            <div class="loops">
-              <div class="loops__demo" id="loops-demo" aria-label="Illustration: the same block refines a 4 by 4 Sudoku grid over three loops, then halts when its halting probability passes 0.999.">
-                <div class="sudoku" id="sudoku" aria-hidden="true"></div>
-                <div class="loops__side mono" aria-hidden="true">
-                  <div class="loops__block">
-                    <span>shared block</span>
-                    <span class="loops__arrow">↻</span>
-                    <span class="loops__count">loop <b id="loop-n">0</b></span>
-                  </div>
-                  <div class="halt">
-                    <span class="halt__label">p(halt) <b id="halt-p">0.000</b></span>
-                    <span class="halt__track"><span class="halt__fill" id="halt-fill"></span><span class="halt__tick" title="threshold 0.999"></span></span>
-                    <span class="halt__state" id="halt-state">thinking</span>
-                  </div>
-                </div>
-                <p class="loops__note mono">Illustrative run</p>
-              </div>
-
-              <div class="chart" data-chart="sweep" data-title="Halting threshold vs compute" data-sub="puzzle accuracy (%) against average loops used, 2,000 test puzzles">
-                <table class="chart__table">
-                  <caption>Halting threshold sweep</caption>
-                  <thead><tr><th>Threshold</th><th>Avg loops</th><th>Puzzle accuracy (%)</th></tr></thead>
-                  <tbody>
-                    <tr><td>p &gt; 0.5</td><td>1.14</td><td>90.67</td></tr>
-                    <tr><td>p &gt; 0.7</td><td>1.24</td><td>95.15</td></tr>
-                    <tr><td>p &gt; 0.9</td><td>1.44</td><td>98.97</td></tr>
-                    <tr><td>p &gt; 0.95</td><td>1.58</td><td>99.52</td></tr>
-                    <tr><td>p &gt; 0.99</td><td>1.95</td><td>99.80</td></tr>
-                    <tr><td>p &gt; 0.999</td><td>2.71</td><td>99.93</td></tr>
-                    <tr data-ref><td>Fixed 8 loops</td><td>8</td><td>99.93</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <div class="project__cols">
-            <ul class="project__list">
-              <li>Built a transformer that solves 4×4 Sudoku by reapplying one shared block and learning when to stop. With 204K parameters it matches an 8-layer, 1.6M-parameter model (99.93% vs 99.95% solved, 3 seeds).</li>
-              <li>Showed the halting head is well calibrated: a tuned stopping threshold keeps full accuracy at about a third of the compute (2.71 loops instead of 8).</li>
-              <li>Includes a Gradio demo that runs the model with a chosen loop budget, from 1 to 32 loops.</li>
-            </ul>
-            <div class="project__meta">
+        <!-- 03.5 + 03.6 More projects -->
+        <div class="more" data-reveal>
+          <p class="label mono">More projects</p>
+          <div class="more__grid">
+            <article class="mini" id="loops">
+              <p class="project__idx mono">03.5 — Research / Transformers</p>
+              <h3 class="mini__title">Thinking in Loops</h3>
+              <p class="mini__sub">A Universal Transformer that solves 4×4 Sudoku by reapplying one shared block, and learns when to stop.</p>
+              <p class="mini__stat"><b>204K</b> parameters match an 8-layer, 1.6M-parameter model <span class="mono">99.93% vs 99.95% solved · 3 seeds</span></p>
+              <ul class="project__list">
+                <li>A calibrated halting head keeps full accuracy at about a third of the compute: 2.71 loops instead of 8.</li>
+                <li>A Gradio demo runs the model with a chosen loop budget, from 1 to 32 loops.</li>
+              </ul>
               <ul class="tags"><li>PyTorch</li><li>Transformers</li><li>Adaptive compute</li><li>Gradio</li></ul>
               <a class="link mono" href="https://github.com/nati2126/thinking-in-loops" target="_blank" rel="noopener">Source on GitHub ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 03.4 MiniTor -->
-        <article class="project" id="minitor" data-reveal>
-          <div class="project__head">
-            <p class="project__idx mono">03.4 — Networking / Security</p>
-            <h3 class="project__title">MiniTor</h3>
-            <p class="project__sub">A Tor-style onion routing network in Python, with authenticated encryption at every hop.</p>
-          </div>
-
-          <div class="figure route-fig" aria-label="Diagram: a message wrapped in three encryption layers travels from client through entry, middle and exit relays; each relay removes one layer.">
-            <div class="figure__bar mono">
-              <span>fig. 5 — one message, three layers, three hops</span>
-              <span class="figure__state" id="route-state" aria-live="off">building circuit</span>
-            </div>
-            <div class="route" id="route">
-              <div class="route__dir mono">
-                <span class="node node--dir">Directory server</span>
-                <span class="route__dir-note">relays register · client discovers</span>
-              </div>
-              <ol class="route__path">
-                <li class="stop" data-stop="0"><span class="node">Client</span><span class="stop__note mono">wraps 3 AES-GCM layers</span></li>
-                <li class="stop" data-stop="1"><span class="node">Entry</span><span class="stop__note mono">peels layer 1</span></li>
-                <li class="stop" data-stop="2"><span class="node">Middle</span><span class="stop__note mono">peels layer 2</span></li>
-                <li class="stop" data-stop="3"><span class="node">Exit</span><span class="stop__note mono">peels layer 3 · exit policy</span></li>
-                <li class="stop" data-stop="4"><span class="node node--ghost">Destination</span><span class="stop__note mono">plaintext</span></li>
-              </ol>
-              <div class="packet" id="packet" aria-hidden="true">
-                <span class="layer layer--3"></span>
-                <span class="layer layer--2"></span>
-                <span class="layer layer--1"></span>
-                <span class="core"></span>
-              </div>
-            </div>
-          </div>
-
-          <div class="project__cols">
-            <ul class="project__list">
-              <li>Built a Tor-style network with RSA-OAEP key exchange and AES-GCM authenticated layers, so each relay can remove only its own layer and knows only the previous and next hop.</li>
-              <li>Fixed-size cells, replay protection and exit policies, plus a directory server for relay registration and discovery.</li>
-              <li>End-to-end tests run in CI on Linux, Windows and macOS.</li>
-            </ul>
-            <div class="project__meta">
-              <ul class="tags"><li>Python</li><li>Cryptography</li><li>RSA-OAEP</li><li>AES-GCM</li><li>TCP</li></ul>
+            </article>
+            <article class="mini" id="minitor">
+              <p class="project__idx mono">03.6 — Networking / Security</p>
+              <h3 class="mini__title">MiniTor</h3>
+              <p class="mini__sub">A Tor-style onion routing network in Python, with authenticated encryption at every hop.</p>
+              <p class="mini__stat"><b>3</b> AES-GCM layers, one removed by each relay <span class="mono">RSA-OAEP key exchange · replay protection</span></p>
+              <ul class="project__list">
+                <li>Each relay knows only the previous and next hop; fixed-size cells, exit policies and a directory server for relay discovery.</li>
+                <li>End-to-end tests run in CI on Linux, Windows and macOS.</li>
+              </ul>
+              <ul class="tags"><li>Python</li><li>Cryptography</li><li>AES-GCM</li><li>TCP</li></ul>
               <a class="link mono" href="https://github.com/nati2126/MiniTor" target="_blank" rel="noopener">Source on GitHub ↗</a>
-            </div>
+            </article>
           </div>
-        </article>
+        </div>
 
       </div>
     </section>
@@ -563,19 +700,23 @@
         <dl class="spec" data-reveal>
           <div class="spec__row spec__row--primary">
             <dt class="mono">Languages</dt>
-            <dd>Python, C++ <span class="spec__more">· SQL, JavaScript, Java, Node.js, Rust</span></dd>
+            <dd>Python, C++ <span class="spec__more">· SQL, TypeScript, JavaScript</span></dd>
           </div>
           <div class="spec__row">
-            <dt class="mono">ML &amp; computer vision</dt>
-            <dd>PyTorch, TensorFlow, MLflow, model evaluation, quantization &amp; pruning, federated learning</dd>
+            <dt class="mono">Deep learning &amp; CV</dt>
+            <dd>PyTorch, TensorFlow, CNNs, transformers, OpenCV, quantization &amp; pruning, federated learning</dd>
           </div>
           <div class="spec__row">
-            <dt class="mono">Inference &amp; deployment</dt>
-            <dd>ONNX Runtime, OpenVINO, TensorRT, CUDA, Python web APIs (FastAPI, Flask), REST, Docker</dd>
+            <dt class="mono">LLMs &amp; agents</dt>
+            <dd>RAG, LangChain, LangGraph, MCP, vLLM, Ollama, embeddings, Qdrant, cross-encoder reranking, LLM evaluation</dd>
+          </div>
+          <div class="spec__row">
+            <dt class="mono">Inference &amp; MLOps</dt>
+            <dd>TensorRT, ONNX Runtime, OpenVINO, CUDA, FastAPI, Docker, Kubernetes, AWS, MLflow, Prometheus</dd>
           </div>
           <div class="spec__row">
             <dt class="mono">Engineering practice</dt>
-            <dd>pytest, GitHub Actions CI, mypy, Git, Linux, benchmarking, code review, technical writing</dd>
+            <dd>Git, Linux, pytest, GitHub Actions CI/CD, mypy, REST APIs, SQLite, Playwright, CMake &amp; cross-compilation</dd>
           </div>
         </dl>
       </div>
@@ -611,17 +752,34 @@
       </div>
     </section>
 
-    <!-- ─── 06 Contact ───────────────────────────────────── -->
-    <section class="section section--contact wrap" id="contact" aria-labelledby="contact-h">
+    <!-- ─── 06 Notes ─────────────────────────────────────── -->
+    <section class="section wrap" id="notes" aria-labelledby="notes-h">
       <header class="section__head" data-reveal>
         <span class="section__num mono">06</span>
+        <h2 class="section__title" id="notes-h">Notes</h2>
+      </header>
+
+      <div class="section__body">
+        <a class="note-card" href="notes/int8-zero-map.html" data-reveal>
+          <span class="note-card__meta mono">Nov 2026 · 4 min read · Quantization</span>
+          <span class="note-card__title">Why my INT8 YOLOv8 scored 0 mAP</span>
+          <span class="note-card__sub">Box coordinates and class scores shared one quantization scale, so every score rounded to zero. How I traced it, and the fix that keeps 63 of 64 convolutions in INT8.</span>
+          <span class="note-card__more mono">Read the note <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ─── 07 Contact ───────────────────────────────────── -->
+    <section class="section section--contact wrap" id="contact" aria-labelledby="contact-h">
+      <header class="section__head" data-reveal>
+        <span class="section__num mono">07</span>
         <h2 class="section__title" id="contact-h">Contact</h2>
       </header>
 
       <div class="section__body">
         <p class="contact__intro" data-reveal>
-          Hiring for computer vision or ML engineering, or working on a model that has
-          to be fast and reliable in production? Email is the fastest way to reach me.
+          Looking for an ML, AI or computer vision engineer who also writes
+          production-grade software? Email is the fastest way to reach me.
         </p>
         <div class="contact__mail" data-reveal>
           <a class="mail" href="mailto:natidejene54@gmail.com">natidejene54@gmail.com</a>
@@ -629,7 +787,7 @@
         </div>
         <ul class="contact__links" data-reveal>
           <li><a href="https://github.com/nati2126" target="_blank" rel="noopener"><span class="mono">GitHub</span>nati2126 ↗</a></li>
-          <li><a href="https://www.linkedin.com/in/nathnael-dejene-60502435a/" target="_blank" rel="noopener"><span class="mono">LinkedIn</span>Nathnael Dejene ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/nathnael-dejene23/" target="_blank" rel="noopener"><span class="mono">LinkedIn</span>Nathnael Dejene ↗</a></li>
           <li><a href="assets/Nathnael_Dejene_CV.pdf" download><span class="mono">CV</span>PDF, 1 page ↓</a></li>
         </ul>
       </div>

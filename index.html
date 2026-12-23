@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://nati2126.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Nathnael Dejene, Machine Learning &amp; AI Engineer: 4.0 ms TensorRT p50, 0/21 stale answers, 12/12 libraries ported to QNX.">
+  <meta property="og:image:alt" content="Nathnael Dejene, Machine Learning &amp; AI Engineer: 4.0 ms TensorRT p50, 0/21 stale answers, 12/12 libraries built for QNX.">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:title" content="Nathnael Dejene — Machine Learning &amp; AI Engineer">
   <meta property="og:description" content="Computer vision, LLM/RAG and inference systems, from model training to fast, tested deployment. Currently at the Ethiopian Artificial Intelligence Institute.">
@@ -111,7 +111,7 @@
 
       <dl class="hero__facts">
         <div><dt class="mono">Based in</dt><dd>Addis Ababa, Ethiopia</dd></div>
-        <div><dt class="mono">Now</dt><dd>Computer Vision Engineer, EAII</dd></div>
+        <div><dt class="mono">Now</dt><dd>ML Engineer, EAII</dd></div>
         <div><dt class="mono">Education</dt><dd>M.Sc. Computer Engineering, AASTU</dd></div>
         <div><dt class="mono">Stack</dt><dd>PyTorch · TensorRT · vLLM · LangGraph</dd></div>
       </dl>
@@ -127,10 +127,10 @@
           <span class="proof__label">stale answers, down from 5 for plain RAG</span>
           <span class="proof__proj mono">RAG Sentinel <span aria-hidden="true">↓</span></span>
         </a></li>
-        <li><a href="#portpilot">
+        <li><a href="#crosscheck">
           <span class="proof__fig"><span data-count data-from="0">12</span>/12</span>
-          <span class="proof__label">C/C++ libraries ported to QNX 8.0, 10 with no port before</span>
-          <span class="proof__proj mono">PortPilot <span aria-hidden="true">↓</span></span>
+          <span class="proof__label">C/C++ libraries built for QNX 8.0, 10 with no port before</span>
+          <span class="proof__proj mono">Crosscheck <span aria-hidden="true">↓</span></span>
         </a></li>
         <li><a href="#beflearn">
           <span class="proof__fig">−<span data-count data-from="0" data-dec="1">69.3</span>%</span>
@@ -217,7 +217,7 @@
             <span class="status"><i aria-hidden="true"></i>Current</span>
           </div>
           <div class="role__main">
-            <h3 class="role__title">Computer Vision Engineer</h3>
+            <h3 class="role__title">Machine Learning Engineer</h3>
             <p class="role__org">Ethiopian Artificial Intelligence Institute (EAII) · Addis Ababa</p>
             <ul class="role__list">
               <li>Deploy 5+ models to production as FastAPI services on Kubernetes and in the cloud, including LLM serving with vLLM.</li>
@@ -295,7 +295,7 @@
         <ol class="pindex" data-reveal aria-label="Project index">
           <li><a href="#vim"><span class="pindex__n mono">03.1</span><b>Vision Inference Microservice</b><span class="pindex__what">YOLOv8 served on four inference engines, benchmarked</span><span class="pindex__kind mono">Inference</span></a></li>
           <li><a href="#rag-sentinel"><span class="pindex__n mono">03.2</span><b>RAG Sentinel</b><span class="pindex__what">RAG that refuses stale or unsupported answers</span><span class="pindex__kind mono">LLMs</span></a></li>
-          <li><a href="#portpilot"><span class="pindex__n mono">03.3</span><b>PortPilot</b><span class="pindex__what">Linux C/C++ libraries to tested QNX 8.0 ports</span><span class="pindex__kind mono">Dev tools</span></a></li>
+          <li><a href="#crosscheck"><span class="pindex__n mono">03.3</span><b>Crosscheck</b><span class="pindex__what">Linux C/C++ libraries to tested QNX 8.0 ports</span><span class="pindex__kind mono">Dev tools</span></a></li>
           <li><a href="#beflearn"><span class="pindex__n mono">03.4</span><b>BEFLearn</b><span class="pindex__what">Bandwidth-aware pruning for federated learning</span><span class="pindex__kind mono">M.Sc. thesis</span></a></li>
           <li><a href="#loops"><span class="pindex__n mono">03.5</span><b>Thinking in Loops</b><span class="pindex__what">A 204K-parameter transformer that learns when to stop</span><span class="pindex__kind mono">Research</span></a></li>
           <li><a href="#minitor"><span class="pindex__n mono">03.6</span><b>MiniTor</b><span class="pindex__what">Tor-style onion routing with AES-GCM at every hop</span><span class="pindex__kind mono">Security</span></a></li>
@@ -513,20 +513,20 @@
           </div>
         </article>
 
-        <!-- 03.3 PortPilot -->
-        <article class="project" id="portpilot" data-reveal>
+        <!-- 03.3 Crosscheck -->
+        <article class="project" id="crosscheck" data-reveal>
           <div class="project__head">
             <p class="project__idx mono">03.3 — Developer tools / Embedded</p>
-            <h3 class="project__title">PortPilot</h3>
-            <p class="project__sub">One command from a GitHub URL to a tested QNX 8.0 port of a Linux C/C++ library.</p>
+            <h3 class="project__title">Crosscheck</h3>
+            <p class="project__sub">Ports Linux C/C++ libraries to QNX 8.0 from a GitHub URL, and finds what compiles but is still wrong there.</p>
           </div>
 
           <div class="figure port-fig">
             <div class="figure__bar mono">
-              <span>fig. 6 — portpilot port &lt;github-url&gt;</span>
+              <span>fig. 6 — crosscheck port &lt;github-url&gt;</span>
               <span class="figure__state" id="port-state" aria-live="off">QNX SDP 8.0 · x86_64 target</span>
             </div>
-            <ol class="steps mono" id="steps" aria-label="PortPilot pipeline">
+            <ol class="steps mono" id="steps" aria-label="Crosscheck pipeline">
               <li data-step="scan"><b>scan</b><span>predict the CMake configure step from the SDP</span></li>
               <li data-step="fix"><b>fix</b><span>apply known fixes, each citing a rule</span></li>
               <li data-step="generate"><b>generate</b><span>port in the qnx-ports layout</span></li>
@@ -572,14 +572,15 @@
 
           <div class="project__cols">
             <ul class="project__list">
-              <li>Built a CLI that ports C/C++ libraries to QNX 8.0 from a GitHub URL: predicts the CMake configure step from the QNX SDP, applies cited fix rules, builds with qcc and runs the library's own tests on a QNX target.</li>
-              <li>Ported 12/12 libraries from their latest upstream release (10 with no QNX port), 7 of them tested on target.</li>
+              <li>Built a CLI that ports C/C++ libraries to QNX 8.0 from a GitHub URL: predicts the CMake configure step, applies cited fix rules, builds with qcc, and runs the library's own tests on QNX to catch code that compiles but is still wrong.</li>
+              <li>Built 12/12 libraries for QNX from their latest upstream release (10 had no QNX port), 7 of them tested on target.</li>
+              <li>Found four libraries that build for QNX but are still wrong there. sockpp passes 30/33 test cases without the <code>sin_len</code> rule and 33/33 with it.</li>
               <li>A local-LLM fixer keeps only rebuild-verified edits, so nothing leaves the machine and no unverified change ships.</li>
-              <li>Opened upstream port PRs to the official qnx-ports/build-files repository: <a class="link" href="https://github.com/qnx-ports/build-files/pull/347" target="_blank" rel="noopener">sockpp</a>, <a class="link" href="https://github.com/qnx-ports/build-files/pull/348" target="_blank" rel="noopener">yaml-cpp</a> and <a class="link" href="https://github.com/qnx-ports/build-files/pull/349" target="_blank" rel="noopener">spdlog</a>.</li>
+              <li>Opened 3 upstream port PRs to the official qnx-ports/build-files repository: <a class="link" href="https://github.com/qnx-ports/build-files/pull/347" target="_blank" rel="noopener">sockpp</a>, <a class="link" href="https://github.com/qnx-ports/build-files/pull/348" target="_blank" rel="noopener">yaml-cpp</a> and <a class="link" href="https://github.com/qnx-ports/build-files/pull/349" target="_blank" rel="noopener">spdlog</a>.</li>
             </ul>
             <div class="project__meta">
               <ul class="tags"><li>Python</li><li>CMake</li><li>QNX 8.0</li><li>Cross-compilation</li><li>Ollama</li></ul>
-              <a class="link mono" href="https://github.com/nati2126/portpilot" target="_blank" rel="noopener">Source on GitHub ↗</a>
+              <a class="link mono" href="https://github.com/nati2126/crosscheck" target="_blank" rel="noopener">Source on GitHub ↗</a>
             </div>
           </div>
         </article>
@@ -700,7 +701,7 @@
         <dl class="spec" data-reveal>
           <div class="spec__row spec__row--primary">
             <dt class="mono">Languages</dt>
-            <dd>Python, C++ <span class="spec__more">· SQL, TypeScript, JavaScript</span></dd>
+            <dd>Python, C++ <span class="spec__more">· SQL (PostgreSQL, SQLite), TypeScript, JavaScript</span></dd>
           </div>
           <div class="spec__row">
             <dt class="mono">Deep learning &amp; CV</dt>
@@ -716,7 +717,7 @@
           </div>
           <div class="spec__row">
             <dt class="mono">Engineering practice</dt>
-            <dd>Git, Linux, pytest, GitHub Actions CI/CD, mypy, REST APIs, SQLite, Playwright, CMake &amp; cross-compilation</dd>
+            <dd>Git, Linux, pytest, GitHub Actions CI/CD, mypy, REST APIs, Playwright, CMake &amp; cross-compilation</dd>
           </div>
         </dl>
       </div>

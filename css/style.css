@@ -1190,7 +1190,7 @@ code {
 .verdicts.is-running .verdict { opacity: .45; }
 .verdicts.is-running .verdict.is-on { opacity: 1; transform: translateY(-2px); }
 
-/* PortPilot pipeline */
+/* Crosscheck pipeline */
 
 .steps {
   list-style: none;

@@ -1,5 +1,5 @@
 /* Page behaviour: theme, clock, navigation, reveal-on-scroll, copy, results count-up,
-   and the project figures (service, RAG verdicts, PortPilot pipeline, demo video). */
+   and the project figures (service, RAG verdicts, Crosscheck pipeline, demo video). */
 (function () {
   'use strict';
 
@@ -385,9 +385,9 @@
     });
   }
 
-  /* ─── PortPilot: one library through the pipeline ──── */
+  /* ─── Crosscheck: one library through the pipeline ─── */
   // Release, build attempts and test results per library are from the
-  // PortPilot README's results table.
+  // Crosscheck README's results table.
 
   var steps = document.getElementById('steps');
   if (steps && !reducedMotion.matches) {
